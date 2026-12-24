@@ -2,11 +2,14 @@
 
 These apply to any AI agent working in this repository (Claude Code reads them through `CLAUDE.md`). They came out of testing the libretro cores with their testers.
 
+## Shared Framework
+
+Use `../libretro-core-framework/FRAMEWORK.md` (the developer's local checkout) as the shared reference for behaviour, options, input, saves, logging and delivery common to all the cores. When this file and the Framework differ, this file wins. Report a missing or conflicting shared rule to the developer instead of adding it here.
+
 ## Branches and history
 
-- The `libretro` branch is never deleted, and nothing that rewrites its history is run on it: no force-push, no rebase, no amending or squashing of commits that are already pushed. It is the fork's only long-lived branch.
-- New features and experimental changes go on their own branch, and testers test builds of that branch. When testing is done, the related commits are squashed and merged into `libretro`, so the main branch does not collect commits that were superseded midway.
-- A fix that users of the `libretro` builds need before the branch is merged is cherry-picked into `libretro`, in a way that does not break the later merge of the branch.
+- Development, integration and releases take place directly on `main`, which tracks `origin/main` in `Zer0one/xenia-libretro`, without feature branches. Do not rewrite published history: no force-push, rebase, or amending or squashing commits that are already pushed.
+- The `libretro` branch is preserved as the reference for the original WizzardSK Libretro port, not as this fork's development or release branch. Never delete it or rewrite its history, and do not merge this fork's development changes into it.
 
 ## Merging upstream Xenia Edge
 
@@ -29,7 +32,7 @@ This repository builds the libretro core and nothing else. The standalone's part
 ## Changelog and README
 
 - `CHANGELOG.md` is updated in the same commit as the change it describes: what changed for someone using the core, newest first. Not a copy of the commit message.
-- A change on a feature branch gets its entry on that branch, under "Unreleased"; it reaches `libretro` with the squash merge.
+- A change that is not in a release yet gets its entry under "Unreleased".
 - `README.md` is kept true in the same way: when a change makes a sentence in it wrong (a limit lifted, an option added, a file moved), fix the sentence in that commit.
 
 ## Code
