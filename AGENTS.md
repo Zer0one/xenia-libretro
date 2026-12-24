@@ -15,7 +15,7 @@ Use `../libretro-core-framework/FRAMEWORK.md` (the developer's local checkout) a
 
 This repository builds the libretro core and nothing else. The standalone's parts - its UI, packaging, upstream's CI and its contributor docs - were deleted on purpose, and must not come back with a merge. The paths are listed in `.upstream-excluded`.
 
-- Upstream is has207/xenia-edge, branch `edge` (remote `edge`). Only full merges of it, no cherry-picked upstream commits.
+- Upstream is has207/xenia-edge, branch `edge` (remote `upstream`). Only full merges of it, no cherry-picked upstream commits.
 - Right after `git merge` of upstream, before resolving anything else, run:
   `git rm -r -q --ignore-unmatch --pathspec-from-file=.upstream-excluded`
   This settles the modify/delete conflicts in favour of the deletion, and it also removes files upstream newly added under those paths, which git would otherwise bring in without any conflict.
